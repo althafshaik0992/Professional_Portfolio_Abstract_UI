@@ -477,14 +477,14 @@
 @media(max-width:760px){#ai-console .ai-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#ai-console *{animation:none!important}}
 </style>
 <div class="ai-grid"><div class="ai-stage"><div class="ai-label">A L T H A F / A I</div>
-<svg viewBox="0 0 400 400" role="img" aria-label="Animated cyan holographic humanoid">
+<svg viewBox="0 0 400 400" role="img" aria-label="Fallback animated holographic humanoid">
 <defs><linearGradient id="ai-metal" x2="1" y2="1"><stop stop-color="#215c73"/><stop offset=".5" stop-color="#081e30"/><stop offset="1" stop-color="#16475c"/></linearGradient><radialGradient id="ai-halo"><stop stop-color="#0b7196" stop-opacity=".4"/><stop offset="1" stop-color="#071525" stop-opacity="0"/></radialGradient></defs>
 <circle cx="200" cy="200" r="190" fill="url(#ai-halo)"/><g fill="none" stroke="#2685a5"><circle cx="200" cy="200" r="184"/><circle class="orbit" cx="200" cy="200" r="174" stroke-dasharray="48 12 3 12" stroke-width="3"/><circle cx="200" cy="200" r="156" stroke-dasharray="2 8"/></g>
 <path d="M64 350L85 310 151 278 165 249H235L249 278 315 310 336 350Z" fill="url(#ai-metal)" stroke="#51c9ed" stroke-width="2"/><path d="M165 263L200 300 235 263M85 310L155 325 200 350 245 325 315 310M200 300V350" fill="none" stroke="#3397b7"/><path d="M175 252V278L200 294 225 278V252" fill="#103448" stroke="#70e8ff"/>
 <g class="head"><path d="M126 124L141 88 174 70 226 70 259 88 274 124 269 193 250 232 222 260 178 260 150 232 131 193Z" fill="url(#ai-metal)" stroke="#82eaff" stroke-width="2"/><path d="M126 145L114 151 118 188 135 198M274 145L286 151 282 188 265 198" fill="#103448" stroke="#55dfff" stroke-width="2"/><g fill="none" stroke="#3194b5"><path d="M141 88L163 116 200 105 237 116 259 88M126 124L163 116 149 150 131 193 163 207 150 232 178 260M274 124L237 116 251 150 269 193 237 207 250 232 222 260M163 116L200 135 237 116M149 150L184 145 200 135 216 145 251 150M163 207L184 190 200 204 216 190 237 207M178 260L200 244 222 260M200 70V105"/></g><g class="eyes" fill="#a7faff" stroke="#4ce8ff" stroke-width="2"><path d="M145 158L181 154 185 164 154 169Z"/><path d="M255 158L219 154 215 164 246 169Z"/></g><path d="M200 149L190 190 200 196 210 190" fill="none" stroke="#6edaf4" stroke-width="2"/><path class="mouth" d="M178 222Q200 218 222 222Q200 226 178 222Z" fill="#8ff5ff" stroke="#54dfff"/><path d="M173 237L200 244 227 237" fill="none" stroke="#4cb7d4"/></g>
 <path class="scan" d="M72 150H328" stroke="#a5faff" stroke-width="2"/><g class="wave" stroke="#6ceaff" stroke-width="3"><path d="M140 370v-5m10 0v10m10-16v22m10-26v30m10-22v14m10-28v42m10-33v24m10-29v34m10-26v18m10-22v26m10-18v10m10-8v6m10-5v4"/></g></svg>
 <div class="ai-status" id="ai-status" role="status">ONLINE / AWAITING COMMAND</div></div>
-<div><div class="ai-label">INTERACTIVE PROFESSIONAL PROFILE</div><h2>Meet Althaf's digital assistant.</h2><p>Explore his engineering experience, technical expertise and projects through a guided voice presentation.</p>
+<div><div class="ai-label">INTERACTIVE PROFESSIONAL PROFILE</div><h2>Meet Althaf's digital twin.</h2><p>Explore his engineering experience, technical expertise and projects through a guided voice presentation.</p>
 <div class="ai-transcript" id="ai-transcript" aria-live="polite">Welcome. Select a module or ask a question to begin.</div>
 <div class="ai-buttons"><button type="button" class="ai-primary" data-ai="tour">Start full presentation</button><button type="button" id="ai-stop">Stop voice</button><button type="button" id="ai-mute" aria-pressed="false">Mute</button></div>
 <div class="ai-buttons"><button type="button" data-ai="about">About</button><button type="button" data-ai="experience">Experience</button><button type="button" data-ai="skills">Skills</button><button type="button" data-ai="projects">Projects</button><button type="button" data-ai="education">Education</button><button type="button" data-ai="contact">Contact</button></div>
@@ -885,5 +885,6 @@ root.querySelectorAll('[data-ai]').forEach(b=>b.addEventListener('click',()=>pla
         observer.observe(el);
     });
 </script>
+<script type="module" src="./avatar3d.js"></script>
 </body>
 </html>

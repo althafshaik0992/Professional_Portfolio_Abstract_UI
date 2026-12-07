@@ -1,0 +1,30 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const stage=document.querySelector('#ai-console .ai-stage'),root=document.getElementById('ai-console');
+const old=stage.querySelector('svg');
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.1,100);
+camera.position.set(0,2.05,6.8);camera.lookAt(0,1.55,0);
+const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0,0);renderer.domElement.setAttribute('aria-label','Animated 3D developer character');renderer.domElement.setAttribute('role','img');renderer.domElement.style.cssText='width:100%;height:auto;display:block;aspect-ratio:1';old.after(renderer.domElement);old.style.display='none';
+scene.add(new THREE.HemisphereLight(0xd9f5ff,0x302337,2.5));const key=new THREE.DirectionalLight(0xffe3c7,3);key.position.set(3,5,5);scene.add(key);const rim=new THREE.DirectionalLight(0x16bfff,4);rim.position.set(-3,3,-3);scene.add(rim);
+const mat=(c,r=.65)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const skin=mat(0xb77b53),hair=mat(0x171419),hood=mat(0x171d28),pants=mat(0x252b37),white=mat(0xf9f6ee),iris=mat(0x39241d),black=mat(0x101016),lip=mat(0x804839),blue=new THREE.MeshStandardMaterial({color:0x36cfff,emissive:0x0099ff,emissiveIntensity:1.2});
+function ell(parent,m,x,y,z,a,b,c){const o=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),m);o.position.set(x,y,z);o.scale.set(a,b,c);parent.add(o);return o}
+function box(parent,m,x,y,z,a,b,c){const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),m);o.position.set(x,y,z);parent.add(o);return o}
+function limb(parent,m,a,b,r){const p=new THREE.Vector3(...a),q=new THREE.Vector3(...b),d=q.clone().sub(p);const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.01,d.length()-2*r),8,16),m);o.position.copy(p.add(q).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(o);return o}
+const body=new THREE.Group();scene.add(body);
+ell(body,hood,0,1.12,0,.58,.69,.35);ell(body,hood,0,1.65,-.12,.42,.29,.32);ell(body,skin,0,1.64,.02,.18,.24,.18);
+const head=new THREE.Group();head.position.set(0,2.12,0);body.add(head);
+ell(head,skin,0,0,0,.43,.51,.39);ell(head,skin,-.43,-.04,0,.085,.13,.09);ell(head,skin,.43,-.04,0,.085,.13,.09);
+ell(head,hair,0,.27,-.055,.445,.29,.39);for(let i=0;i<9;i++){const x=-.32+i*.08;const h=ell(head,hair,x,.39+Math.sin(i*.35)*.035,.13,.12,.14,.23);h.rotation.z=-.28}
+ell(head,hair,0,-.255,.045,.37,.25,.34);ell(head,skin,0,-.13,.17,.32,.22,.25);
+const eyes=[];for(const s of [-1,1]){const e=new THREE.Group();e.position.set(s*.155,.035,.345);head.add(e);ell(e,white,0,0,0,.105,.065,.045);ell(e,iris,0,0,.04,.047,.049,.022);ell(e,black,0,0,.057,.023,.027,.012);ell(e,white,-.013,.017,.069,.012,.012,.006);eyes.push(e);const brow=ell(head,hair,s*.155,.135,.345,.115,.027,.035);brow.rotation.z=s*.12}
+ell(head,skin,0,-.06,.395,.075,.10,.095);ell(head,hair,-.075,-.16,.373,.09,.035,.035);ell(head,hair,.075,-.16,.373,.09,.035,.035);const mouth=ell(head,lip,0,-.235,.379,.11,.025,.025);ell(head,hair,0,-.32,.31,.19,.095,.09);
+for(const s of [-1,1]){limb(body,pants,[s*.24,.65,0],[s*.25,.15,.03],.18);ell(body,black,s*.25,.10,.13,.19,.12,.29)}
+const arms=[];for(const s of [-1,1]){const arm=new THREE.Group();arm.position.set(s*.48,1.48,0);body.add(arm);limb(arm,hood,[0,0,0],[s*.16,-.44,.02],.15);const fore=new THREE.Group();fore.position.set(s*.16,-.44,.02);arm.add(fore);limb(fore,hood,[0,0,0],[-s*.12,-.32,.16],.13);ell(fore,skin,-s*.12,-.34,.18,.105,.13,.09);arms.push({arm,fore,s})}
+for(const s of [-1,1])limb(body,white,[s*.11,1.57,.29],[s*.14,1.28,.33],.012);
+const logo=new THREE.Group();logo.position.set(0,1.12,.35);body.add(logo);for(const s of [-1,1]){limb(logo,blue,[s*.14,.08,0],[s*.21,0,0],.013);limb(logo,blue,[s*.21,0,0],[s*.14,-.08,0],.013)}limb(logo,blue,[-.035,-.09,0],[.035,.09,0],.013);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.6,64),new THREE.MeshStandardMaterial({color:0x11283c,metalness:.4,roughness:.4}));floor.rotation.x=-Math.PI/2;floor.position.y=.005;scene.add(floor);
+const desk=new THREE.Group();scene.add(desk);const wood=mat(0x283647);box(desk,wood,0,.93,.65,2.2,.10,.68);for(const s of [-1,1])box(desk,wood,s*.92,.45,.65,.08,.9,.08);const laptop=new THREE.Group();laptop.position.set(0,1,.68);desk.add(laptop);box(laptop,mat(0x626d80),0,0,0,.67,.035,.45);const screen=box(laptop,mat(0x303c50),0,.22,.20,.67,.43,.035);screen.rotation.x=-.13;box(laptop,blue,0,.22,.222,.12,.07,.005);desk.visible=false;
+let pointer=0,mode='idle',until=0;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointer=(e.clientX-r.left)/r.width-.5});stage.addEventListener('pointerleave',()=>pointer=0);
+root.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;mode=b.dataset.ai==='skills'||b.dataset.ai==='projects'?'typing':'wave';until=performance.now()+3500});
+const resize=()=>{const w=Math.min(stage.clientWidth,520);if(w>0){renderer.setSize(w,w,false);camera.aspect=1;camera.updateProjectionMatrix()}};new ResizeObserver(resize).observe(stage);resize();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;renderer.setAnimationLoop(()=>{const t=performance.now()/1000;if(performance.now()>until&&mode==='wave')mode='idle';const talking=root.classList.contains('talking');if(mode==='typing'&&!talking&&performance.now()>until)mode='idle';desk.visible=mode==='typing';body.position.y=desk.visible?-.20:0;head.rotation.y=reduced?0:pointer*.45+Math.sin(t*.8)*.06;head.rotation.x=reduced?0:Math.sin(t*1.2)*.035;body.rotation.y=reduced?0:Math.sin(t*.65)*.04;mouth.scale.y=.025*(talking&&!reduced?1+Math.abs(Math.sin(t*14))*2.2:1);const blink=t%4.7;eyes.forEach(e=>e.scale.y=!reduced&&blink<.13?.12:1);arms.forEach(({arm,fore,s})=>{arm.rotation.z=mode==='wave'&&s===1&&!reduced?1.9+Math.sin(t*7)*.18:mode==='typing'?s*.3:s*.08;arm.rotation.x=mode==='typing'?-1.15:0;fore.rotation.x=mode==='typing'&&!reduced?-.25+Math.sin(t*12+s)*.15:0;fore.rotation.z=mode==='wave'&&s===1?-.5:0});renderer.render(scene,camera)});

@@ -1,890 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Althaf | Java & Spring Boot Developer</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-
-    <style>
-        :root{
-            --bg:#0b1220;
-            --bg2:#0d1730;
-            --card:rgba(255,255,255,.06);
-            --card2:rgba(255,255,255,.08);
-            --border:rgba(255,255,255,.12);
-            --text:rgba(255,255,255,.92);
-            --muted:rgba(255,255,255,.68);
-            --accent:#6ee7ff;
-            --accent2:#a78bfa;
-            --accent3:#f472b6;
-            --shadow:0 14px 44px rgba(0,0,0,.35);
-            --shadow-glow:0 0 40px rgba(110,231,255,.3);
-            --radius:18px;
-            --ring:rgba(110,231,255,.22);
-        }
-
-        [data-theme="light"]{
-            --bg:#f7f8fc;
-            --bg2:#ffffff;
-            --card:rgba(10,20,40,.05);
-            --card2:rgba(10,20,40,.07);
-            --border:rgba(10,20,40,.12);
-            --text:rgba(10,20,40,.92);
-            --muted:rgba(10,20,40,.62);
-            --shadow:0 14px 44px rgba(10,20,40,.12);
-            --ring:rgba(10,20,40,.14);
-        }
-
-        *{box-sizing:border-box}
-        html,body{height:100%}
-        body{
-            margin:0;
-            font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-            color:var(--text);
-            overflow-x:hidden;
-            background:
-                    radial-gradient(1200px 800px at 15% 20%, rgba(110,231,255,.18), transparent 70%),
-                    radial-gradient(1000px 700px at 85% 10%, rgba(167,139,250,.2), transparent 65%),
-                    radial-gradient(1200px 900px at 50% 95%, rgba(244,114,182,.12), transparent 70%),
-                    var(--bg);
-            scroll-behavior: smooth;
-        }
-
-        a{color:inherit;text-decoration:none}
-        .container{width:min(1100px,92%);margin:0 auto}
-        .sr-only{position:absolute;left:-9999px}
-
-        /* Floating Icons Animation */
-        .floating-icons{
-            position:fixed;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            pointer-events:none;
-            z-index:-1;
-            overflow:hidden;
-        }
-        .floating-icon{
-            position:absolute;
-            font-size:24px;
-            opacity:.15;
-            animation:float 20s infinite ease-in-out;
-        }
-        @keyframes float{
-            0%,100%{transform:translateY(0) rotate(0deg);}
-            25%{transform:translateY(-30px) rotate(90deg);}
-            50%{transform:translateY(-60px) rotate(180deg);}
-            75%{transform:translateY(-30px) rotate(270deg);}
-        }
-        .floating-icon:nth-child(1){top:10%;left:10%;animation-delay:0s;font-size:30px;}
-        .floating-icon:nth-child(2){top:20%;left:80%;animation-delay:2s;font-size:25px;}
-        .floating-icon:nth-child(3){top:60%;left:15%;animation-delay:4s;font-size:35px;}
-        .floating-icon:nth-child(4){top:70%;left:70%;animation-delay:6s;font-size:28px;}
-        .floating-icon:nth-child(5){top:40%;left:50%;animation-delay:8s;font-size:32px;}
-        .floating-icon:nth-child(6){top:85%;left:30%;animation-delay:10s;font-size:26px;}
-        .floating-icon:nth-child(7){top:15%;left:60%;animation-delay:12s;font-size:22px;}
-        .floating-icon:nth-child(8){top:50%;left:90%;animation-delay:14s;font-size:29px;}
-
-        /* NAVBAR */
-        .navbar{
-            position:sticky;top:0;z-index:50;
-            backdrop-filter:blur(14px);
-            background:color-mix(in srgb, var(--bg2) 65%, transparent);
-            border-bottom:1px solid var(--border);
-        }
-        .nav-container{
-            display:flex;align-items:center;justify-content:space-between;
-            padding:14px 0;
-            gap:14px;
-        }
-        .brand{
-            display:flex;align-items:center;gap:10px;font-weight:800;
-            letter-spacing:.2px;
-        }
-        .brand-dot{
-            width:10px;height:10px;border-radius:999px;
-            background:linear-gradient(135deg,var(--accent),var(--accent2));
-            box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent),
-                       0 0 20px var(--accent);
-            animation:pulse 2s infinite;
-        }
-        @keyframes pulse{
-            0%,100%{box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent),0 0 20px var(--accent);}
-            50%{box-shadow:0 0 0 10px color-mix(in srgb, var(--accent) 18%, transparent),0 0 30px var(--accent);}
-        }
-        .nav-links{
-            display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-            justify-content:flex-end;
-        }
-        .nav-links a{
-            color:var(--muted);
-            font-weight:700;
-            padding:10px 12px;
-            border-radius:10px;
-            transition:all .2s ease;
-        }
-        .nav-links a:hover{color:var(--text);background:var(--card)}
-        .nav-actions{display:flex;gap:10px;align-items:center}
-
-        /* Buttons */
-        .btn{
-            display:inline-flex;align-items:center;justify-content:center;gap:8px;
-            padding:10px 14px;border-radius:12px;
-            font-weight:800;
-            border:1px solid var(--border);
-            background:var(--card);
-            transition:transform .15s ease, background .2s ease, border-color .2s ease;
-            cursor:pointer;
-            user-select:none;
-        }
-        .btn:hover{transform:translateY(-2px);background:var(--card2);box-shadow:var(--shadow-glow);}
-        .btn.primary{
-            border:none;color:#07111f;
-            background:linear-gradient(135deg,var(--accent),var(--accent2));
-            box-shadow:0 4px 20px rgba(110,231,255,.4);
-        }
-        .btn.primary:hover{
-            box-shadow:0 6px 30px rgba(110,231,255,.6);
-            transform:translateY(-2px);
-        }
-        .btn.ghost{background:transparent}
-        .btn:focus{outline:none;box-shadow:0 0 0 4px var(--ring)}
-
-        /* Toggle */
-        .toggle{
-            width:46px;height:40px;
-            border-radius:12px;border:1px solid var(--border);
-            background:var(--card);
-            display:inline-flex;align-items:center;justify-content:center;
-            cursor:pointer;
-            transition:background .2s ease;
-        }
-        .toggle:hover{background:var(--card2)}
-        .toggle span{font-size:16px;line-height:1}
-
-        /* HERO */
-        .hero{padding:80px 0 50px;position:relative;}
-        .hero-content{
-            display:grid;
-            grid-template-columns:1fr auto;
-            gap:40px;
-            align-items:center;
-        }
-        .hero-text{
-            max-width:800px;
-        }
-        .hero-avatar{
-            width:200px;
-            height:200px;
-            border-radius:50%;
-            background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            font-size:80px;
-            box-shadow:var(--shadow-glow),0 0 60px rgba(110,231,255,.2);
-            animation:avatarFloat 6s ease-in-out infinite;
-        }
-        @keyframes avatarFloat{
-            0%,100%{transform:translateY(0);}
-            50%{transform:translateY(-15px);}
-        }
-        .badge{
-            display:inline-block;
-            padding:8px 12px;border-radius:999px;
-            border:1px solid var(--border);
-            background:var(--card);
-            font-weight:800;
-            color:color-mix(in srgb, var(--text) 85%, transparent);
-        }
-        h1{
-            font-size:clamp(34px,5vw,56px);
-            margin:18px 0 12px;
-            line-height:1.05;
-            letter-spacing:-.8px;
-            background:linear-gradient(135deg,var(--text),var(--accent),var(--accent2));
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-            background-clip:text;
-        }
-        .subtitle{
-            max-width:780px;
-            color:var(--muted);
-            font-size:18px;
-            line-height:1.65;
-            margin:0;
-        }
-        .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-
-        .stats{
-            margin-top:22px;
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-            gap:14px;
-        }
-        .stat{
-            border:1px solid var(--border);
-            background:linear-gradient(180deg, var(--card2), var(--card));
-            border-radius:var(--radius);
-            padding:18px;
-            box-shadow:var(--shadow);
-            min-height:92px;
-        }
-        .stat-number{font-size:20px;font-weight:900}
-        .stat-label{margin-top:6px;color:var(--muted);font-weight:700;font-size:13px}
-
-        /* SECTIONS */
-        .section{padding:34px 0 68px}
-        .section-head{margin-bottom:16px}
-        .section-head h2{margin:0;font-size:26px;letter-spacing:-.3px}
-        .section-head p{margin:8px 0 0;color:var(--muted);line-height:1.6}
-
-        /* Skills */
-        .skills-grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-            gap:14px;margin-top:18px;
-        }
-        .skill-card{
-            display:flex;gap:14px;
-            padding:18px;
-            border-radius:var(--radius);
-            border:1px solid var(--border);
-            background:linear-gradient(180deg, var(--card2), var(--card));
-            box-shadow:var(--shadow);
-            min-height:96px;
-            transition:transform .15s ease, border-color .2s ease;
-        }
-        .skill-card:hover{
-            transform:translateY(-4px) scale(1.02);
-            border-color:color-mix(in srgb, var(--text) 20%, var(--border));
-            box-shadow:var(--shadow-glow);
-        }
-        .icon{
-            transition:transform .3s ease;
-        }
-        .skill-card:hover .icon{
-            transform:rotate(10deg) scale(1.1);
-        }
-        .icon{
-            width:42px;height:42px;flex:0 0 42px;
-            border-radius:14px;
-            display:flex;align-items:center;justify-content:center;
-            border:1px solid var(--border);
-            background:var(--card2);
-            font-size:18px;
-        }
-        .skill-card h3{margin:0 0 6px;font-size:16px}
-        .skill-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
-
-        /* Projects */
-        .projects-grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-            gap:18px;margin-top:20px;
-        }
-        .project-card{
-            border:1px solid var(--border);
-            background:linear-gradient(180deg, var(--card2), var(--card));
-            border-radius:var(--radius);
-            padding:22px;
-            box-shadow:var(--shadow);
-            display:flex;flex-direction:column;
-            transition:transform .15s ease, border-color .2s ease;
-        }
-        .project-card:hover{
-            transform:translateY(-4px) scale(1.02);
-            border-color:color-mix(in srgb, var(--text) 20%, var(--border));
-            box-shadow:var(--shadow-glow);
-        }
-        .project-header{
-            display:flex;justify-content:space-between;align-items:flex-start;
-            gap:12px;margin-bottom:8px;
-        }
-        .project-header h3{margin:0;font-size:18px}
-        .project-tag{
-            font-size:12px;font-weight:900;
-            padding:6px 10px;border-radius:999px;
-            background:var(--card2);
-            border:1px solid var(--border);
-            color:var(--muted);
-            white-space:nowrap;
-        }
-        .project-desc{color:var(--muted);line-height:1.6;margin:10px 0 12px}
-        .project-points{margin:0 0 14px;padding-left:18px;color:var(--muted)}
-        .project-points li{margin-bottom:6px}
-        .tech-stack{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-        .chip{
-            font-size:12px;font-weight:800;
-            padding:6px 10px;border-radius:999px;
-            border:1px solid var(--border);
-            background:var(--card2);
-        }
-        .project-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-
-        /* NEW: Experience + Education (timeline cards) */
-        .timeline{
-            margin-top:18px;
-            display:grid;
-            gap:14px;
-        }
-        .timeline-item{
-            border:1px solid var(--border);
-            background:linear-gradient(180deg, var(--card2), var(--card));
-            border-radius:var(--radius);
-            padding:18px;
-            box-shadow:var(--shadow);
-            position:relative;
-            overflow:hidden;
-        }
-        .timeline-item::before{
-            content:"";
-            position:absolute;
-            left:0;top:0;bottom:0;
-            width:4px;
-            background:linear-gradient(180deg,var(--accent),var(--accent2),var(--accent3));
-            opacity:.9;
-            box-shadow:0 0 10px var(--accent);
-        }
-        .timeline-item:hover{
-            transform:translateX(4px);
-            transition:transform .3s ease;
-        }
-        .role-row{
-            display:flex;
-            justify-content:space-between;
-            align-items:flex-start;
-            gap:14px;
-            flex-wrap:wrap;
-        }
-        .role-title{margin:0;font-size:16px;font-weight:900}
-        .role-sub{
-            margin:6px 0 0;
-            color:var(--muted);
-            font-weight:700;
-            font-size:13px;
-        }
-        .role-meta{
-            display:flex;
-            gap:8px;
-            flex-wrap:wrap;
-            align-items:center;
-            justify-content:flex-end;
-        }
-        .pill{
-            font-size:12px;
-            font-weight:900;
-            padding:6px 10px;
-            border-radius:999px;
-            border:1px solid var(--border);
-            background:var(--card2);
-            color:var(--muted);
-            white-space:nowrap;
-        }
-        .bullets{
-            margin:12px 0 0;
-            padding-left:18px;
-            color:var(--muted);
-            line-height:1.65;
-        }
-        .bullets li{margin-bottom:8px}
-
-        /* Footer */
-        .footer{
-            border-top:1px solid var(--border);
-            background:color-mix(in srgb, var(--bg2) 70%, transparent);
-        }
-        .footer-inner{
-            display:flex;justify-content:space-between;align-items:center;
-            gap:14px;flex-wrap:wrap;
-            padding:18px 0;
-            color:var(--muted);
-            font-weight:700;
-        }
-        .footer-links{display:flex;gap:14px;flex-wrap:wrap}
-        .footer-links a:hover{color:var(--text)}
-
-        @media (max-width: 720px){
-            .nav-links a:not(.btn){display:none}
-            .hero-content{grid-template-columns:1fr;text-align:center;}
-            .hero-avatar{margin:0 auto;}
-        }
-
-        /* Scroll Animation */
-        .fade-in{
-            opacity:0;
-            transform:translateY(30px);
-            transition:opacity .6s ease,transform .6s ease;
-        }
-        .fade-in.visible{
-            opacity:1;
-            transform:translateY(0);
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Althaf Hussain Shaik | Java and Spring Boot developer</title>
+    <meta name="description" content="Java and Spring Boot developer in Virginia. Projects include Orion Core, a voice assistant with 14 agents, and The Spice Jar, an online store.">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a9e5cb'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6M18 8l-4 16' fill='none' stroke='%230d3a30' stroke-width='3'/%3E%3C/svg%3E">
 </head>
-
 <body>
-<!-- Floating Icons Background -->
-<div class="floating-icons">
-    <div class="floating-icon">☕</div>
-    <div class="floating-icon">🌱</div>
-    <div class="floating-icon">☁</div>
-    <div class="floating-icon">🐳</div>
-    <div class="floating-icon">🗄</div>
-    <div class="floating-icon">🔌</div>
-    <div class="floating-icon">⚡</div>
-    <div class="floating-icon">🔒</div>
-</div>
-
-<header class="navbar">
-    <div class="container nav-container">
-        <a class="brand" href="#home">
-            <span class="brand-dot"></span>
-            <span>Althaf</span>
-        </a>
-
-        <div class="nav-actions">
-            <nav class="nav-links" aria-label="Primary">
-                <a href="#home">Home</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#education">Education</a>
-                <a href="projects.html">Projects</a>
-                <a href="contact.html" class="btn">Contact</a>
-            </nav>
-
-            <button id="themeToggle" class="toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
-                <span id="themeIcon">🌙</span>
-            </button>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="#main">Althaf</a>
+        <nav class="links" id="links" aria-label="Primary">
+            <a href="projects.html">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
 </header>
+<main id="main">
 
-<main id="home"><section id="ai-console" aria-label="Interactive portfolio assistant">
-<style>
-#ai-console{background:radial-gradient(ellipse at 25% 40%,#123c50,#040b16 65%);color:#d9f8ff;padding:clamp(20px,5vw,70px);font-family:system-ui;border-bottom:1px solid #24647b}
-#ai-console *{box-sizing:border-box}#ai-console .ai-grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-#ai-console .ai-stage{position:relative;min-width:0;text-align:center}#ai-console svg{width:100%;max-width:420px;height:auto;filter:drop-shadow(0 0 12px #00b8ff66)}
-#ai-console .ai-label{font-size:12px;letter-spacing:3px;color:#70e6ff}#ai-console h2{font-size:clamp(28px,4vw,48px);line-height:1.1;color:#e9fcff;margin:12px 0}#ai-console p{color:#c0e4ef;line-height:1.65}
-#ai-console button,#ai-console input{font:inherit;border:1px solid #347d98;border-radius:8px;padding:10px 14px;background:#0b2536;color:#e2faff}#ai-console button{cursor:pointer}#ai-console button:hover,#ai-console button:focus-visible{background:#17536a}#ai-console .ai-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#ai-console .ai-primary{background:#12607a}#ai-console .ai-transcript{min-height:110px;border-left:2px solid #5feaff;padding:12px;background:#071b2a}#ai-console form{display:flex;gap:8px;flex-wrap:wrap}#ai-console input{flex:1;min-width:150px}#ai-console .ai-status{font-size:11px;letter-spacing:2px;color:#70e6ff}
-#ai-console .head{transform-origin:200px 180px;animation:ai-float 5s ease-in-out infinite}#ai-console .orbit{transform-origin:200px 200px;animation:ai-spin 24s linear infinite}#ai-console .eyes{transform-origin:200px 160px;animation:ai-blink 6s infinite}#ai-console .scan{animation:ai-scan 4s linear infinite}#ai-console .mouth{transform-origin:200px 222px}#ai-console.talking .mouth{animation:ai-talk .23s ease-in-out infinite alternate}#ai-console .wave{opacity:.3}#ai-console.talking .wave{opacity:1;animation:ai-talk .4s infinite alternate;transform-origin:200px 370px}
-@keyframes ai-float{50%{transform:translateY(-5px) rotate(1.5deg)}}@keyframes ai-spin{to{transform:rotate(360deg)}}@keyframes ai-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.08)}}@keyframes ai-talk{to{transform:scaleY(2.4)}}@keyframes ai-scan{from{transform:translateY(-100px);opacity:0}20%,80%{opacity:.7}to{transform:translateY(180px);opacity:0}}
-@media(max-width:760px){#ai-console .ai-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#ai-console *{animation:none!important}}
-</style>
-<div class="ai-grid"><div class="ai-stage"><div class="ai-label">A L T H A F / A I</div>
-<svg viewBox="0 0 400 400" role="img" aria-label="Fallback animated holographic humanoid">
-<defs><linearGradient id="ai-metal" x2="1" y2="1"><stop stop-color="#215c73"/><stop offset=".5" stop-color="#081e30"/><stop offset="1" stop-color="#16475c"/></linearGradient><radialGradient id="ai-halo"><stop stop-color="#0b7196" stop-opacity=".4"/><stop offset="1" stop-color="#071525" stop-opacity="0"/></radialGradient></defs>
-<circle cx="200" cy="200" r="190" fill="url(#ai-halo)"/><g fill="none" stroke="#2685a5"><circle cx="200" cy="200" r="184"/><circle class="orbit" cx="200" cy="200" r="174" stroke-dasharray="48 12 3 12" stroke-width="3"/><circle cx="200" cy="200" r="156" stroke-dasharray="2 8"/></g>
-<path d="M64 350L85 310 151 278 165 249H235L249 278 315 310 336 350Z" fill="url(#ai-metal)" stroke="#51c9ed" stroke-width="2"/><path d="M165 263L200 300 235 263M85 310L155 325 200 350 245 325 315 310M200 300V350" fill="none" stroke="#3397b7"/><path d="M175 252V278L200 294 225 278V252" fill="#103448" stroke="#70e8ff"/>
-<g class="head"><path d="M126 124L141 88 174 70 226 70 259 88 274 124 269 193 250 232 222 260 178 260 150 232 131 193Z" fill="url(#ai-metal)" stroke="#82eaff" stroke-width="2"/><path d="M126 145L114 151 118 188 135 198M274 145L286 151 282 188 265 198" fill="#103448" stroke="#55dfff" stroke-width="2"/><g fill="none" stroke="#3194b5"><path d="M141 88L163 116 200 105 237 116 259 88M126 124L163 116 149 150 131 193 163 207 150 232 178 260M274 124L237 116 251 150 269 193 237 207 250 232 222 260M163 116L200 135 237 116M149 150L184 145 200 135 216 145 251 150M163 207L184 190 200 204 216 190 237 207M178 260L200 244 222 260M200 70V105"/></g><g class="eyes" fill="#a7faff" stroke="#4ce8ff" stroke-width="2"><path d="M145 158L181 154 185 164 154 169Z"/><path d="M255 158L219 154 215 164 246 169Z"/></g><path d="M200 149L190 190 200 196 210 190" fill="none" stroke="#6edaf4" stroke-width="2"/><path class="mouth" d="M178 222Q200 218 222 222Q200 226 178 222Z" fill="#8ff5ff" stroke="#54dfff"/><path d="M173 237L200 244 227 237" fill="none" stroke="#4cb7d4"/></g>
-<path class="scan" d="M72 150H328" stroke="#a5faff" stroke-width="2"/><g class="wave" stroke="#6ceaff" stroke-width="3"><path d="M140 370v-5m10 0v10m10-16v22m10-26v30m10-22v14m10-28v42m10-33v24m10-29v34m10-26v18m10-22v26m10-18v10m10-8v6m10-5v4"/></g></svg>
-<div class="ai-status" id="ai-status" role="status">ONLINE / AWAITING COMMAND</div></div>
-<div><div class="ai-label">INTERACTIVE PROFESSIONAL PROFILE</div><h2>Meet Althaf's digital twin.</h2><p>Explore his engineering experience, technical expertise and projects through a guided voice presentation.</p>
-<div class="ai-transcript" id="ai-transcript" aria-live="polite">Welcome. Select a module or ask a question to begin.</div>
-<div class="ai-buttons"><button type="button" class="ai-primary" data-ai="tour">Start full presentation</button><button type="button" id="ai-stop">Stop voice</button><button type="button" id="ai-mute" aria-pressed="false">Mute</button></div>
-<div class="ai-buttons"><button type="button" data-ai="about">About</button><button type="button" data-ai="experience">Experience</button><button type="button" data-ai="skills">Skills</button><button type="button" data-ai="projects">Projects</button><button type="button" data-ai="education">Education</button><button type="button" data-ai="contact">Contact</button></div>
-<form id="ai-form"><input id="ai-question" aria-label="Ask about Althaf" placeholder="Ask about Java, AWS, projects..." required><button>Ask</button></form>
-<p><a href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" style="color:#8deaff">View resume</a> · <a href="projects.html" style="color:#8deaff">Project details</a></p></div></div>
-<script>
-(()=>{const root=document.getElementById('ai-console'),out=document.getElementById('ai-transcript'),status=document.getElementById('ai-status');let generation=0,muted=false;
-const data={about:"Welcome. Althaf Hussain Shaik is a Java and Spring Boot developer with over six years of experience according to his portfolio. He builds scalable backend systems, secure REST APIs and cloud-ready applications.",experience:"At Galaxy3Corp, Althaf develops Spring Boot microservices, React and TypeScript modules, AWS Lambda workflows and CI/CD pipelines. Previously at VCloud Technology Group, he worked on event-driven services, Spring Security, Redis and cloud infrastructure. At Techno9 Solutions, he modernized legacy applications into Spring Boot microservices and built automated deployment pipelines.",skills:"His technical toolkit includes Java 8, 11 and 17, Spring Boot, Spring Security, REST APIs, AWS Lambda, EC2, S3, RDS, SNS and SQS, Docker, Kubernetes, Jenkins, MySQL, PostgreSQL, Oracle, MongoDB and Redis.",projects:"The Spice Jar is a full-stack food ordering platform with admin and customer workflows, cart, checkout and MySQL. Healthy Life Tracker is a wellness tracking application with secure REST APIs and scalable Spring Boot architecture.",education:"Althaf holds a master's in Information Technology, completed in 2020, and a master's in Software Engineering, completed in 2016.",contact:"You can view or download Althaf's resume, explore his GitHub, or connect through LinkedIn and the contact page."};
-function stop(){generation++;if('speechSynthesis'in window)window.speechSynthesis.cancel();root.classList.remove('talking');status.textContent='ONLINE / AWAITING COMMAND'}
-function play(parts){stop();const token=generation;let i=0;function next(){if(token!==generation||i>=parts.length)return;const t=parts[i++];out.textContent=t;if(muted||!('speechSynthesis'in window)){out.textContent=[t,...parts.slice(i)].join(' ');status.textContent='TEXT MODE';return}const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.93;u.pitch=.85;const v=speechSynthesis.getVoices().find(v=>v.lang==='en-GB'&&/Daniel|George|male/i.test(v.name));if(v)u.voice=v;u.onstart=()=>{if(token===generation){root.classList.add('talking');status.textContent='NARRATION ACTIVE'}};u.onend=()=>{if(token===generation){root.classList.remove('talking');status.textContent='ONLINE / AWAITING COMMAND';next()}};u.onerror=()=>{if(token===generation){root.classList.remove('talking');status.textContent='VOICE UNAVAILABLE / TEXT MODE';out.textContent=[t,...parts.slice(i)].join(' ')}};speechSynthesis.speak(u)}next()}
-root.querySelectorAll('[data-ai]').forEach(b=>b.addEventListener('click',()=>play(b.dataset.ai==='tour'?Object.values(data):[data[b.dataset.ai]])));document.getElementById('ai-stop').onclick=stop;document.getElementById('ai-mute').onclick=e=>{muted=!muted;stop();e.currentTarget.textContent=muted?'Unmute':'Mute';e.currentTarget.setAttribute('aria-pressed',String(muted))};document.getElementById('ai-form').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('ai-question').value.toLowerCase();const key=[['experience',/experience|work|career|company|galaxy|vcloud|techno9/],['projects',/project|spice|tracker/],['education',/education|degree|master/],['contact',/contact|resume|email|linkedin|github/],['skills',/java|spring|aws|cloud|skill|docker|api|database/],['about',/about|who|introduce/]].find(x=>x[1].test(q));play([key?data[key[0]]:'I can answer questions about Althaf’s published experience, skills, projects, education and contact information. Please select one of those topics.'])});window.addEventListener('pagehide',stop);
-})();
-</script></section>
-    <!-- HERO -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content fade-in">
-                <div class="hero-text">
-                    <p class="badge">Java • Spring Boot • AWS</p>
-                    <h1>Java & Spring Boot Developer</h1>
-                    <p class="subtitle">
-                        Building scalable backend systems, secure REST APIs, and cloud-ready applications using clean architecture and modern engineering practices.
-                    </p>
-
-                    <div class="cta-row">
-                        <a class="btn primary" href="projects.html">🚀 View Projects</a>
-                        <a class="btn" href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" target="_blank" rel="noopener">📄 View Resume</a>
-                        <a class="btn ghost" href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" download>⬇️ Download</a>
-                        <a class="btn ghost" href="https://github.com/althafshaik0992" target="_blank" rel="noopener">💻 GitHub</a>
-                        <a class="btn ghost" href="https://www.linkedin.com/in/althaf-hussain-shaik" target="_blank" rel="noopener">💼 LinkedIn</a>
-                    </div>
-
-                    <div class="stats">
-                        <div class="stat">
-                            <div class="stat-number">6+</div>
-                            <div class="stat-label">Years Experience</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">Spring</div>
-                            <div class="stat-label">Microservices</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">AWS</div>
-                            <div class="stat-label">Cloud Deployments</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-avatar">👨‍💻</div>
-            </div>
+<section class="hero" aria-label="Introduction">
+    <div class="wrap">
+        <div class="intro">
+            <img class="avatar" src="assets/avatar.svg" width="148" height="148" alt="Illustrated portrait of Althaf">
+            <h1>Althaf Hussain Shaik</h1>
+            <p>Java and Spring Boot developer with more than six years of building microservices, secure REST APIs and cloud systems on AWS.</p>
+            <div class="actions"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" target="_blank" rel="noopener">View resume</a></div>
         </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-        <div class="container fade-in">
-            <div class="section-head">
-                <h2>Technical Skills</h2>
-                <p>Tools I use to design, build, and ship production systems.</p>
-            </div>
-
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="icon">☕</div>
-                    <div>
-                        <h3>Java</h3>
-                        <p>Java 8/11/17, JVM tuning basics, multithreading, clean OOP design.</p>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="icon">🌱</div>
-                    <div>
-                        <h3>Spring Boot</h3>
-                        <p>Microservices, Spring MVC, Spring Security, validations, integrations.</p>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="icon">🔌</div>
-                    <div>
-                        <h3>REST APIs</h3>
-                        <p>API design, consistent error handling, versioning, Postman testing.</p>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="icon">☁</div>
-                    <div>
-                        <h3>AWS</h3>
-                        <p>Lambda, EC2, S3, RDS, IAM, CloudWatch, SNS/SQS, VPC, Secrets Manager.</p>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="icon">🐳</div>
-                    <div>
-                        <h3>DevOps</h3>
-                        <p>Docker, Kubernetes, Jenkins, Git, CI/CD, blue/green and zero-downtime patterns.</p>
-                    </div>
-                </div>
-
-                <div class="skill-card">
-                    <div class="icon">🗄</div>
-                    <div>
-                        <h3>Databases</h3>
-                        <p>MySQL, PostgreSQL, Oracle, MongoDB, Redis caching, SQL optimization.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-        <div class="container fade-in">
-            <div class="section-head">
-                <h2>Professional Experience</h2>
-                <p>Recent roles focused on scalable microservices, cloud deployments, and modern frontend modules.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="role-row">
-                        <div>
-                            <h3 class="role-title">Java Full Stack Developer — Galaxy3Corp</h3>
-                            <div class="role-sub">Virginia, USA</div>
-                        </div>
-                        <div class="role-meta">
-                            <span class="pill">Aug 2024 – Present</span>
-                            <span class="pill">Spring Boot • AWS • React</span>
-                        </div>
-                    </div>
-                    <ul class="bullets">
-                        <li>Designed and developed high-throughput Spring Boot microservices with modular architecture supporting high request rates.</li>
-                        <li>Built secure React + TypeScript modules and improved performance through optimized rendering and API usage.</li>
-                        <li>Implemented AWS Lambda + S3-triggered workflows and IAM-based access patterns to reduce manual operations.</li>
-                        <li>Optimized JVM GC and multithreading to reduce API latency and improve stability in production.</li>
-                        <li>Enhanced CI/CD pipelines using Jenkins + Docker + Kubernetes enabling zero-downtime deployments.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="role-row">
-                        <div>
-                            <h3 class="role-title">Java Full Stack Developer — VCloud Technology Group LLC</h3>
-                            <div class="role-sub">Virginia, USA</div>
-                        </div>
-                        <div class="role-meta">
-                            <span class="pill">Dec 2023 – Aug 2024</span>
-                            <span class="pill">SNS/SQS • Security • Redis</span>
-                        </div>
-                    </div>
-                    <ul class="bullets">
-                        <li>Designed event-driven microservices using AWS SNS/SQS for asynchronous workflows.</li>
-                        <li>Developed reusable UI components (Angular/React) reducing redundant API calls and improving UX.</li>
-                        <li>Implemented Spring Security + JWT to meet security compliance requirements.</li>
-                        <li>Introduced Redis caching to reduce database reads and increase overall throughput.</li>
-                        <li>Automated infrastructure and secrets management using CloudFormation + Secrets Manager.</li>
-                    </ul>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="role-row">
-                        <div>
-                            <h3 class="role-title">Java Full Stack Developer — Techno9 Solutions INC</h3>
-                            <div class="role-sub">Virginia, USA</div>
-                        </div>
-                        <div class="role-meta">
-                            <span class="pill">Feb 2020 – Sep 2022</span>
-                            <span class="pill">Spring Boot • AWS EC2/RDS</span>
-                        </div>
-                    </div>
-                    <ul class="bullets">
-                        <li>Modernized legacy JBoss/Oracle applications into Spring Boot microservices deployed on AWS EC2/RDS.</li>
-                        <li>Built S3 + SNS/SQS pipelines to enable distributed processing and scalable integrations.</li>
-                        <li>Maintained strong test coverage using JUnit and Mockito; improved reliability during releases.</li>
-                        <li>Created Jenkins CI/CD pipelines with automated testing and blue/green deployment strategy.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-        <div class="container fade-in">
-            <div class="section-head">
-                <h2>Featured Projects</h2>
-                <p>Two real-world apps with end-to-end development and backend ownership.</p>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>The Spice Jar</h3>
-                        <span class="project-tag">E-Commerce</span>
-                    </div>
-
-                    <p class="project-desc">
-                        Full-stack food ordering platform with admin dashboard, cart, checkout, and order lifecycle.
-                    </p>
-
-                    <ul class="project-points">
-                        <li>Spring Boot REST APIs with clean layered architecture</li>
-                        <li>Role-based access for Admin vs Customer workflows</li>
-                        <li>MySQL schema design with optimized queries</li>
-                    </ul>
-
-                    <div class="tech-stack">
-                        <span class="chip">Java</span>
-                        <span class="chip">Spring Boot</span>
-                        <span class="chip">MySQL</span>
-                        <span class="chip">Thymeleaf</span>
-                        <span class="chip">AWS</span>
-                    </div>
-
-                    <div class="project-actions">
-                        <a class="btn ghost" href="https://github.com/althafshaik0992" target="_blank" rel="noopener">GitHub</a>
-                        <a class="btn primary" href="projects.html">View Details</a>
-                    </div>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="project-header">
-                        <h3>Healthy Life Tracker</h3>
-                        <span class="project-tag">Health Tech</span>
-                    </div>
-
-                    <p class="project-desc">
-                        Habit and wellness tracking app to monitor progress, daily routines, and lifestyle metrics.
-                    </p>
-
-                    <ul class="project-points">
-                        <li>Designed RESTful APIs for tracking health data and progress</li>
-                        <li>Validation and secure backend services</li>
-                        <li>Scalable Spring Boot architecture for growth</li>
-                    </ul>
-
-                    <div class="tech-stack">
-                        <span class="chip">Java</span>
-                        <span class="chip">Spring Boot</span>
-                        <span class="chip">REST APIs</span>
-                        <span class="chip">MySQL</span>
-                        <span class="chip">AWS</span>
-                    </div>
-
-                    <div class="project-actions">
-                        <a class="btn ghost" href="https://github.com/althafshaik0992" target="_blank" rel="noopener">GitHub</a>
-                        <a class="btn primary" href="projects.html">View Details</a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION -->
-    <section class="section" id="education">
-        <div class="container fade-in">
-            <div class="section-head">
-                <h2>Education</h2>
-                <p>Academic background supporting software engineering fundamentals and modern development practices.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="role-row">
-                        <div>
-                            <h3 class="role-title">Master's in Information Technology</h3>
-                            <div class="role-sub">Focus: Software systems, cloud, and applied development</div>
-                        </div>
-                        <div class="role-meta">
-                            <span class="pill">Jan 2018 – May 2020</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="role-row">
-                        <div>
-                            <h3 class="role-title">Master's in Software Engineering</h3>
-                            <div class="role-sub">Focus: Software design, engineering practices, and project delivery</div>
-                        </div>
-                        <div class="role-meta">
-                            <span class="pill">Aug 2015 – Dec 2016</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-        <div class="container fade-in">
-            <div class="section-head">
-                <h2>Contact</h2>
-                <p>Want to collaborate or discuss an opportunity? Reach out.</p>
-            </div>
-
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Let's Connect</h3>
-                        <span class="project-tag">Open to Roles</span>
-                    </div>
-
-                    <p class="project-desc">Email works best. You can also connect via LinkedIn.</p>
-
-                    <div class="tech-stack">
-                        <span class="chip">Email: althafjava0992@gmail.com</span>
-                        <span class="chip">Location: Virginia, USA</span>
-                        <span class="chip">Role: Java / Full Stack</span>
-                    </div>
-
-                    <div class="project-actions">
-                        <a class="btn primary" href="mailto:althafjava0992@gmail.com">Email Me</a>
-                        <a class="btn ghost" href="https://www.linkedin.com/in/althaf-hussain-shaik" target="_blank" rel="noopener">LinkedIn</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3>Quick Links</h3>
-                        <span class="project-tag">Resume</span>
-                    </div>
-
-                    <p class="project-desc">View or download my resume and explore my work.</p>
-
-                    <div class="project-actions">
-                        <a class="btn" href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" target="_blank" rel="noopener">View Resume</a>
-                        <a class="btn ghost" href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" download>Download Resume</a>
-                        <a class="btn ghost" href="https://github.com/althafshaik0992" target="_blank" rel="noopener">GitHub</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer class="footer">
-    <div class="container footer-inner">
-        <p>© 2025 Althaf Hussain. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+        <div class="map">
+            <div class="switch" role="group" aria-label="Choose a project"><button type="button" data-project="orion" aria-pressed="true">Orion Core</button><button type="button" data-project="spice" aria-pressed="false">The Spice Jar</button></div>
+            <svg id="request-map" viewBox="0 0 440 454" role="img" aria-label="Althaf at a desk, following a request through a project's backend"><defs><clipPath id="scene-face"><path d="M134 150C134 96 266 96 266 150V196C266 246 236 276 200 276S134 246 134 196Z"/></clipPath></defs><path class="wire" data-line="api" d="M220 26V98"/><path class="wire" data-line="left" d="M220 98V124Q220 138 206 138H88Q74 138 74 152V178"/><path class="wire" data-line="left-end" d="M74 178V250"/><path class="wire" data-line="middle" d="M220 98V178"/><path class="wire" data-line="middle-end" d="M220 178V250"/><path class="wire" data-line="right" d="M220 98V124Q220 138 234 138H352Q366 138 366 152V178"/><path class="wire" data-line="right-end" d="M366 178V250"/><circle cx="220" cy="362" r="80" fill="#a9e5cb"/><g transform="translate(136 267) scale(.42)"><path fill="#f3fbf7" d="M40 420C42 336 84 316 152 298H248C316 316 358 336 360 420Z"/><path fill="#d3e8de" d="M248 298C316 316 358 336 360 420H280Z"/><path fill="#b87f58" d="M166 244H234V298C234 318 218 330 200 330S166 318 166 298Z"/><path fill="#9a6542" d="M166 262C186 286 214 286 234 262V284C214 300 186 300 166 278Z"/><g class="head"><ellipse cx="132" cy="188" rx="13" ry="21" fill="#b87f58"/><ellipse cx="268" cy="188" rx="13" ry="21" fill="#a8704b"/><path fill="#c98f66" d="M134 150C134 96 266 96 266 150V196C266 246 236 276 200 276S134 246 134 196Z"/><g clip-path="url(#scene-face)"><path fill="#b87f58" d="M238 90C250 140 250 220 226 280H280V90Z"/><path fill="#1d1a1c" d="M128 178C138 184 142 206 152 214 168 220 182 208 200 208S232 220 248 214C258 206 262 184 272 178V290H128Z"/></g><path fill="#8f4a3c" d="M177 229C190 232 210 232 223 229 217 245 183 245 177 229Z"/><path fill="#fff" d="M181 230.500C192 233 208 233 219 230.500 216 237 184 237 181 230.500Z"/><path d="M202 168C203 182 212 190 208 196 204 200 196 200 191 197" fill="none" stroke="#95603e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g class="eyes"><g fill="#fff"><path d="M155 172C161 163 178 163 184 172 178 180 161 180 155 172Z"/><path d="M216 172C222 163 239 163 245 172 239 180 222 180 216 172Z"/></g><g class="pupils"><g fill="#2b1a14"><circle cx="170" cy="171.500" r="6.500"/><circle cx="231" cy="171.500" r="6.500"/></g><g fill="#fff"><circle cx="172.500" cy="169" r="2"/><circle cx="233.500" cy="169" r="2"/></g></g><g fill="none" stroke="#1d1a1c" stroke-linecap="round"><path stroke-width="3.500" d="M154 171C161 162 178 162 185 171M215 171C222 162 239 162 246 171"/></g></g><g fill="none" stroke="#1d1a1c" stroke-linecap="round"><path stroke-width="7.500" d="M152 154C161 147 174 147 184 152M216 152C226 147 239 147 248 154"/></g><path fill="#1d1a1c" d="M258 136H274L270 178 263 172Z"/><path fill="#1d1a1c" d="M129 180C122 146 122 118 140 100 146 74 180 60 214 64 250 60 276 84 274 116 280 138 276 160 271 180 267 168 266 156 262 142 256 130 246 126 232 128 204 134 176 130 160 122 146 128 140 140 138 152 136 162 133 170 129 180Z"/><path d="M158 106C178 86 208 80 236 86M178 114C198 100 224 96 250 104" fill="none" stroke="#3a3437" stroke-width="5" stroke-linecap="round"/></g></g><g class="arms"></g><path fill="#0a3329" stroke="#5f9a89" stroke-width="2" d="M184 392Q184 386 190 386H250Q256 386 256 392V440H184Z"/><path d="M212 406l-8 8 8 8M228 406l8 8-8 8" fill="none" stroke="#a9e5cb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M352 418h12a7 7 0 0 1 0 14h-12" fill="none" stroke="#e0744d" stroke-width="4"/><path fill="#e0744d" d="M330 412h24v22q0 6-6 6h-12q-6 0-6-6Z"/><rect x="30" y="440" width="380" height="12" rx="6" fill="#e9d5c3"/><circle class="packet" r="8" transform="translate(220 26)"/><g class="node" data-node="start"><rect x="155" y="5" width="130" height="42" rx="11"/><text x="220" y="32">Mac app</text></g><g class="node" data-node="api"><rect x="125" y="77" width="190" height="42" rx="11"/><text x="220" y="104">Spring Boot API</text></g><g class="node" data-node="left"><rect x="10" y="157" width="128" height="42" rx="11"/><text x="74" y="184">Friday</text></g><g class="node" data-node="left-end"><rect x="18" y="229" width="112" height="42" rx="11"/><text x="74" y="256">Gmail</text></g><g class="node" data-node="middle"><rect x="156" y="157" width="128" height="42" rx="11"/><text x="220" y="184">Oracle</text></g><g class="node" data-node="middle-end"><rect x="164" y="229" width="112" height="42" rx="11"/><text x="220" y="256">Calendar</text></g><g class="node" data-node="right"><rect x="302" y="157" width="128" height="42" rx="11"/><text x="366" y="184">Vision</text></g><g class="node" data-node="right-end"><rect x="310" y="229" width="112" height="42" rx="11"/><text x="366" y="256">Mac files</text></g></svg>
+            <p id="map-caption">A request passes through the API, a service and the system behind it.</p>
+            <div class="routes"><button type="button" data-route="left" aria-pressed="false">Check email</button><button type="button" data-route="middle" aria-pressed="false">Check calendar</button><button type="button" data-route="right" aria-pressed="false">Find a file</button></div>
         </div>
     </div>
+</section>
+
+<section class="band night" id="projects">
+    <div class="wrap">
+        <div class="orion-top">
+            <div class="copy"><h2>Orion Core, a voice assistant with a team of 14 agents</h2></div>
+            <div class="copy">
+                <p>Say “Hey Orion” to a Mac and the right agent reads the email, checks the calendar or finds the file, then answers out loud. Pick an agent to see it work.</p>
+                <a class="btn solid" href="projects.html#orion">Read the case study</a>
+            </div>
+        </div>
+        <div class="demo rise" id="orion-demo"></div>
+        <noscript><p>The interactive demo needs JavaScript. The case study shows the real dashboard.</p></noscript>
+    </div>
+</section>
+
+<section class="band paprika">
+    <div class="wrap split">
+        <div class="photo rise"><img src="assets/spice-jar.jpg" width="1200" height="800" alt="The Spice Jar storefront banner: jars of ground spices, peppercorns and cumin under the words Shop Fresh Spices Now"><canvas class="dust" aria-hidden="true"></canvas></div>
+        <div class="copy">
+            <h2>The Spice Jar</h2>
+            <p>An online spice store, built end to end. Customers browse, order and pay; admins run products, stock and orders from their own dashboard.</p>
+            <ul class="points"><li>Checkout with Stripe and PayPal</li><li>Coupons, gift cards and loyalty points</li><li>Separate access for admins and customers</li></ul>
+            <p class="tech">Java 17, Spring Boot, Thymeleaf, MySQL, AWS</p>
+            <div class="actions"><a class="btn solid" href="projects.html#spice-jar">Read the case study</a><a class="btn" href="https://github.com/althafshaik0992/Spice-jar" target="_blank" rel="noopener">View the code</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="experience">
+    <div class="wrap">
+        <div class="section-head"><h2>Experience</h2></div>
+        <div class="jobs">
+            <article class="job-item">
+                <div><h3>Galaxy3Corp</h3><p class="meta">Java Full Stack Developer<br>Aug 2024 – Present<br>Virginia, USA</p></div>
+                <div class="copy"><ul class="points"><li>Designed and developed high-throughput Spring Boot microservices with modular architecture supporting high request rates.</li><li>Built secure React + TypeScript modules and improved performance through optimized rendering and API usage.</li><li>Implemented AWS Lambda + S3-triggered workflows and IAM-based access patterns to reduce manual operations.</li><li>Optimized JVM GC and multithreading to reduce API latency and improve stability in production.</li><li>Enhanced CI/CD pipelines using Jenkins + Docker + Kubernetes enabling zero-downtime deployments.</li></ul><p class="tech">Spring Boot, AWS, React</p></div>
+            </article>
+            <article class="job-item">
+                <div><h3>VCloud Technology Group LLC</h3><p class="meta">Java Full Stack Developer<br>Dec 2023 – Aug 2024<br>Virginia, USA</p></div>
+                <div class="copy"><ul class="points"><li>Designed event-driven microservices using AWS SNS/SQS for asynchronous workflows.</li><li>Developed reusable UI components (Angular/React) reducing redundant API calls and improving UX.</li><li>Implemented Spring Security + JWT to meet security compliance requirements.</li><li>Introduced Redis caching to reduce database reads and increase overall throughput.</li><li>Automated infrastructure and secrets management using CloudFormation + Secrets Manager.</li></ul><p class="tech">SNS/SQS, Security, Redis</p></div>
+            </article>
+            <article class="job-item">
+                <div><h3>Techno9 Solutions INC</h3><p class="meta">Java Full Stack Developer<br>Feb 2020 – Sep 2022<br>Virginia, USA</p></div>
+                <div class="copy"><ul class="points"><li>Modernized legacy JBoss/Oracle applications into Spring Boot microservices deployed on AWS EC2/RDS.</li><li>Built S3 + SNS/SQS pipelines to enable distributed processing and scalable integrations.</li><li>Maintained strong test coverage using JUnit and Mockito; improved reliability during releases.</li><li>Created Jenkins CI/CD pipelines with automated testing and blue/green deployment strategy.</li></ul><p class="tech">Spring Boot, AWS EC2 and RDS</p></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="wrap">
+        <div class="section-head"><h2>Skills</h2></div>
+        <dl class="skills"><div><dt>Java</dt><dd>Java 8, 11 and 17, JVM tuning, multithreading and clean object-oriented design</dd></div><div><dt>Spring Boot</dt><dd>Microservices, Spring MVC, Spring Security, validation and integrations</dd></div><div><dt>REST APIs</dt><dd>API design, versioning, consistent error handling and Postman testing</dd></div><div><dt>AWS</dt><dd>Lambda, EC2, S3, RDS, IAM, CloudWatch, SNS, SQS, VPC and Secrets Manager</dd></div><div><dt>DevOps</dt><dd>Docker, Kubernetes, Jenkins, Git, CI/CD, blue/green and zero-downtime releases</dd></div><div><dt>Databases</dt><dd>MySQL, PostgreSQL, Oracle, MongoDB, Redis caching and SQL optimization</dd></div><div><dt>AI integration</dt><dd>Spring AI, Google Gemini, tool-calling agents and live voice over WebSocket</dd></div></dl>
+    </div>
+</section>
+
+<section class="section study" id="education">
+    <div class="wrap">
+        <img src="assets/graduate.svg" width="452" height="386" loading="lazy" alt="Illustration of Althaf in a graduation cap and gown, holding a diploma">
+        <div>
+            <h2>Two master's degrees in software and IT</h2>
+            <ol class="degrees">
+                <li><p class="years">2018 to 2020</p><h3>Master's in Information Technology</h3><p>Software systems, cloud and applied development. Completed in May 2020.</p></li>
+                <li><p class="years">2015 to 2016</p><h3>Master's in Software Engineering</h3><p>Software design, engineering practices and project delivery. Completed in December 2016.</p></li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="closing hello" id="contact">
+    <div class="wrap">
+        <div class="copy">
+            <h2>Looking for a Java developer? Say hello.</h2>
+            <p>I am in Virginia and open to backend and full-stack roles, as well as contract work.</p>
+            <div class="mail"><a href="mailto:althafjava0992@gmail.com">althafjava0992@gmail.com</a><button type="button" data-copy="althafjava0992@gmail.com" aria-live="polite">Copy</button></div>
+            <div class="actions"><a class="btn solid" href="contact.html">Send a message</a><a class="btn" href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf" download>Download resume</a></div>
+        </div>
+        <svg class="greeter" viewBox="20 14 420 386" role="img" aria-label="Althaf waving hello"><defs><clipPath id="wave-face"><path d="M134 150C134 96 266 96 266 150V196C266 246 236 276 200 276S134 246 134 196Z"/></clipPath></defs><circle cx="210" cy="206" r="186" fill="#a9e5cb"/><g class="forearm"><path d="M366 352 378 238" stroke="#e3f2ea" stroke-width="50" stroke-linecap="round"/><g transform="translate(381 196) rotate(5)" stroke="#c98f66" stroke-linecap="round"><path d="M0 30V10" stroke-width="28"/><path d="M-14 0-19-32M-5-4-7-42M5-4 6-42M14 0 18-32" stroke-width="10.5"/><path d="M-14 12-32-6" stroke-width="11"/><circle r="17" cy="4" fill="#c98f66" stroke="none"/></g></g><path d="M312 372 366 352" stroke="#e3f2ea" stroke-width="54" stroke-linecap="round"/><path fill="#f3fbf7" d="M40 400C42 336 84 316 152 298H248C316 316 344 336 346 400Z"/><path fill="#d3e8de" d="M248 298C316 316 344 336 346 400H280Z"/><path fill="#b87f58" d="M166 244H234V298C234 318 218 330 200 330S166 318 166 298Z"/><path fill="#9a6542" d="M166 262C186 286 214 286 234 262V284C214 300 186 300 166 278Z"/><g class="nod"><ellipse cx="132" cy="188" rx="13" ry="21" fill="#b87f58"/><ellipse cx="268" cy="188" rx="13" ry="21" fill="#a8704b"/><path fill="#c98f66" d="M134 150C134 96 266 96 266 150V196C266 246 236 276 200 276S134 246 134 196Z"/><g clip-path="url(#wave-face)"><path fill="#b87f58" d="M238 90C250 140 250 220 226 280H280V90Z"/><path fill="#1d1a1c" d="M128 178C138 184 142 206 152 214 168 220 182 208 200 208S232 220 248 214C258 206 262 184 272 178V290H128Z"/></g><path fill="#8f4a3c" d="M177 229C190 232 210 232 223 229 217 245 183 245 177 229Z"/><path fill="#fff" d="M181 230.500C192 233 208 233 219 230.500 216 237 184 237 181 230.500Z"/><path d="M202 168C203 182 212 190 208 196 204 200 196 200 191 197" fill="none" stroke="#95603e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff"><path d="M155 172C161 163 178 163 184 172 178 180 161 180 155 172Z"/><path d="M216 172C222 163 239 163 245 172 239 180 222 180 216 172Z"/></g><g fill="#2b1a14"><circle cx="170" cy="171.500" r="6.500"/><circle cx="231" cy="171.500" r="6.500"/></g><g fill="#fff"><circle cx="172.500" cy="169" r="2"/><circle cx="233.500" cy="169" r="2"/></g><g fill="none" stroke="#1d1a1c" stroke-linecap="round"><path stroke-width="3.500" d="M154 171C161 162 178 162 185 171M215 171C222 162 239 162 246 171"/><path stroke-width="7.500" d="M152 154C161 147 174 147 184 152M216 152C226 147 239 147 248 154"/></g><path fill="#1d1a1c" d="M258 136H274L270 178 263 172Z"/><path fill="#1d1a1c" d="M129 180C122 146 122 118 140 100 146 74 180 60 214 64 250 60 276 84 274 116 280 138 276 160 271 180 267 168 266 156 262 142 256 130 246 126 232 128 204 134 176 130 160 122 146 128 140 140 138 152 136 162 133 170 129 180Z"/><path d="M158 106C178 86 208 80 236 86M178 114C198 100 224 96 250 104" fill="none" stroke="#3a3437" stroke-width="5" stroke-linecap="round"/></g></svg>
+    </div>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p>© 2026 Althaf Hussain Shaik</p>
+        <nav aria-label="Elsewhere"><a href="https://github.com/althafshaik0992" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/althaf-hussain-shaik" target="_blank" rel="noopener">LinkedIn</a><a href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf">Resume</a></nav>
+    </div>
 </footer>
-
-<script>
-    // Theme Toggle
-    const root = document.documentElement;
-    const toggleBtn = document.getElementById('themeToggle');
-    const icon = document.getElementById('themeIcon');
-
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        root.setAttribute('data-theme', 'light');
-        icon.textContent = '☀️';
-    } else {
-        root.setAttribute('data-theme', 'dark');
-        icon.textContent = '🌙';
-    }
-
-    toggleBtn.addEventListener('click', () => {
-        const isLight = root.getAttribute('data-theme') === 'light';
-        if (isLight) {
-            root.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-            icon.textContent = '🌙';
-        } else {
-            root.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-            icon.textContent = '☀️';
-        }
-    });
-
-    // Scroll Animation
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.fade-in').forEach(el => {
-        observer.observe(el);
-    });
-</script>
-<script type="module" src="./avatar3d.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/orion-demo.js"></script>
+<script src="assets/request-map.js"></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 36 316 316">
+  <defs>
+    <clipPath id="round"><circle cx="200" cy="194" r="158"/></clipPath>
+    <clipPath id="face"><path d="M134 150C134 96 266 96 266 150V196C266 246 236 276 200 276S134 246 134 196Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <path fill="#a9e5cb" d="M0 0h400v400H0z"/>
+    <circle cx="270" cy="130" r="170" fill="#c3efdc"/>
+    <!-- jacket, shirt, neck -->
+    <path fill="#16302a" d="M40 400C42 336 84 316 152 298H248C316 316 358 336 360 400Z"/>
+    <path fill="#0e221d" d="M248 298C316 316 358 336 360 400H262Z"/>
+    <path fill="#f6faf8" d="M152 296 200 400 248 296Z"/>
+    <path fill="#b87f58" d="M166 244H234V298C234 318 218 330 200 330S166 318 166 298Z"/>
+    <path fill="#9a6542" d="M166 262C186 286 214 286 234 262V284C214 300 186 300 166 278Z"/>
+    <path fill="#24473e" d="M152 296 134 308 168 400H200Z"/>
+    <path fill="#1b3a32" d="M248 296 266 308 232 400H200Z"/>
+    <!-- ears -->
+    <ellipse cx="132" cy="188" rx="13" ry="21" fill="#b87f58"/>
+    <ellipse cx="268" cy="188" rx="13" ry="21" fill="#a8704b"/>
+    <!-- face with one shaded side -->
+    <path fill="#c98f66" d="M134 150C134 96 266 96 266 150V196C266 246 236 276 200 276S134 246 134 196Z"/>
+    <g clip-path="url(#face)">
+      <path fill="#b87f58" d="M238 90C250 140 250 220 226 280H280V90Z"/>
+      <!-- beard -->
+      <path fill="#1d1a1c" d="M128 178C138 184 142 206 152 214 168 220 182 208 200 208S232 220 248 214C258 206 262 184 272 178V290H128Z"/>
+    </g>
+    <!-- mouth -->
+    <path fill="#8f4a3c" d="M177 229C190 232 210 232 223 229 217 245 183 245 177 229Z"/>
+    <path fill="#fff" d="M181 230.500C192 233 208 233 219 230.500 216 237 184 237 181 230.500Z"/>
+    <!-- nose -->
+    <path d="M202 168C203 182 212 190 208 196 204 200 196 200 191 197" fill="none" stroke="#95603e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- eyes -->
+    <g fill="#fff"><path d="M155 172C161 163 178 163 184 172 178 180 161 180 155 172Z"/><path d="M216 172C222 163 239 163 245 172 239 180 222 180 216 172Z"/></g>
+    <g fill="#2b1a14"><circle cx="170" cy="171.500" r="6.500"/><circle cx="231" cy="171.500" r="6.500"/></g>
+    <g fill="#fff"><circle cx="172.500" cy="169" r="2"/><circle cx="233.500" cy="169" r="2"/></g>
+    <g fill="none" stroke="#1d1a1c" stroke-linecap="round"><path stroke-width="3.500" d="M154 171C161 162 178 162 185 171M215 171C222 162 239 162 246 171"/><path stroke-width="7.500" d="M152 154C161 147 174 147 184 152M216 152C226 147 239 147 248 154"/></g>
+    <path fill="#1d1a1c" d="M258 136H274L270 178 263 172Z"/>
+    <!-- hair: short sides, swept top -->
+    <path fill="#1d1a1c" d="M129 180C122 146 122 118 140 100 146 74 180 60 214 64 250 60 276 84 274 116 280 138 276 160 271 180 267 168 266 156 262 142 256 130 246 126 232 128 204 134 176 130 160 122 146 128 140 140 138 152 136 162 133 170 129 180Z"/>
+    <path d="M158 106C178 86 208 80 236 86M178 114C198 100 224 96 250 104" fill="none" stroke="#3a3437" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

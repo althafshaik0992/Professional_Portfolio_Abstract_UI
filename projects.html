@@ -1,307 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Projects | Althaf</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-
-    <style>
-        :root{
-            --bg:#0b1220;
-            --card:rgba(255,255,255,.06);
-            --border:rgba(255,255,255,.12);
-            --text:rgba(255,255,255,.92);
-            --muted:rgba(255,255,255,.68);
-            --accent:#6ee7ff;
-            --accent2:#a78bfa;
-            --shadow:0 14px 44px rgba(0,0,0,.35);
-            --radius:18px;
-        }
-
-        *{ box-sizing:border-box; }
-        body{
-            margin:0;
-            font-family:Inter,system-ui;
-            color:var(--text);
-            background:
-                    radial-gradient(900px 600px at 15% 20%, rgba(110,231,255,.14), transparent 60%),
-                    radial-gradient(700px 500px at 85% 10%, rgba(167,139,250,.16), transparent 55%),
-                    var(--bg);
-        }
-
-        a{ color:inherit; text-decoration:none; }
-        .container{ width:min(1100px,92%); margin:auto; }
-
-        /* Navbar */
-        .navbar{
-            position:sticky; top:0; z-index:10;
-            backdrop-filter:blur(14px);
-            background:rgba(11,18,32,.75);
-            border-bottom:1px solid var(--border);
-        }
-        .nav-container{
-            display:flex; justify-content:space-between; align-items:center;
-            padding:14px 0;
-        }
-        .brand{ font-weight:800; }
-        .nav-links a{
-            margin-left:14px;
-            padding:8px 12px;
-            border-radius:10px;
-            font-weight:600;
-            color:var(--muted);
-        }
-        .nav-links a.active{ background:var(--card); color:var(--text); }
-
-        /* Page Hero */
-        .page-hero{ padding:44px 0 20px; }
-        .page-hero h1{ margin:0; font-size:36px; }
-        .page-subtitle{
-            margin-top:10px;
-            color:var(--muted);
-            max-width:760px;
-            line-height:1.6;
-        }
-
-        /* Project Card */
-        .project{
-            border:1px solid var(--border);
-            background:var(--card);
-            border-radius:var(--radius);
-            padding:24px;
-            box-shadow:var(--shadow);
-            margin-bottom:28px;
-        }
-
-        .project-header{
-            display:flex; justify-content:space-between; align-items:center;
-            margin-bottom:10px;
-        }
-
-        .tag{
-            font-size:12px;
-            padding:6px 10px;
-            border-radius:999px;
-            border:1px solid var(--border);
-            color:var(--muted);
-        }
-
-        .project-desc{
-            color:var(--muted);
-            line-height:1.6;
-            margin-bottom:12px;
-        }
-
-        .chips span{
-            font-size:12px;
-            padding:6px 10px;
-            border-radius:999px;
-            border:1px solid var(--border);
-            margin-right:6px;
-        }
-
-        /* Case Study */
-        details{
-            margin-top:16px;
-            border-top:1px solid var(--border);
-            padding-top:14px;
-        }
-        summary{
-            cursor:pointer;
-            font-weight:700;
-            color:var(--accent);
-            list-style:none;
-        }
-        summary::-webkit-details-marker{ display:none; }
-
-        .case-grid{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-            gap:16px;
-            margin-top:16px;
-        }
-
-        .case-box{
-            border:1px solid var(--border);
-            background:rgba(255,255,255,.04);
-            border-radius:14px;
-            padding:16px;
-        }
-        .case-box h4{
-            margin:0 0 8px;
-            font-size:14px;
-        }
-        .case-box p, .case-box li{
-            font-size:14px;
-            color:var(--muted);
-            line-height:1.5;
-        }
-
-        footer{
-            border-top:1px solid var(--border);
-            padding:18px 0;
-            color:var(--muted);
-            margin-top:40px;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects | Althaf Hussain Shaik</title>
+    <meta name="description" content="Case studies: Orion Core and The Spice Jar.">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch{}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a9e5cb'/%3E%3Cpath d='M11 10l-6 6 6 6M21 10l6 6-6 6M18 8l-4 16' fill='none' stroke='%230d3a30' stroke-width='3'/%3E%3C/svg%3E">
 </head>
-
 <body>
-
-<header class="navbar">
-    <div class="container nav-container">
-        <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none;">Althaf</a></div>
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="projects.html" class="active">Projects</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="index.html">Althaf</a>
+        <nav class="links" id="links" aria-label="Primary">
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#skills">Skills</a>
             <a href="contact.html">Contact</a>
         </nav>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
 </header>
+<main id="main">
 
-<main>
-    <section class="page-hero">
-        <div class="container">
-            <h1>Projects</h1>
-            <p class="page-subtitle">
-                Real-world applications showcasing backend architecture, REST APIs,
-                database design, and scalable Spring Boot development.
-            </p>
+<section class="page-head">
+    <div class="wrap">
+        <h1>Projects</h1>
+        <p>Two applications I designed and built on Java and Spring Boot, with the decisions behind each one.</p>
+        <nav class="jump" aria-label="Projects on this page"><a href="#orion">Orion Core</a><a href="#spice-jar">The Spice Jar</a></nav>
+    </div>
+</section>
+
+<section class="band night" id="orion">
+    <div class="wrap case">
+        <div class="split">
+            <div class="copy">
+                <h2>Orion Core</h2>
+                <p>A personal voice assistant for the Mac. It wakes on “Hey Orion”, understands speech with Google Gemini, and hands each request to one of 14 agents: Friday reads email, Oracle checks the calendar, Vision finds files.</p>
+                <p class="tech">Java 21, Spring Boot 4, Spring AI, Google Gemini, WebSocket, MySQL, Swift</p>
+                <a class="btn solid" href="index.html#projects">Try the agent demo</a>
+            </div>
+            <figure class="rise"><div class="shot"><img src="assets/orion-dashboard.png" width="1400" height="665" alt="Orion dashboard while the agent Friday reads unread email aloud, with all 14 agents listed below"></div><figcaption>The dashboard while Friday reads email, with sample data</figcaption></figure>
         </div>
-    </section>
+        <ol class="flow"><li><b>Wake word</b>A Swift menu bar app listens for “Hey Orion” on the Mac itself.</li><li><b>Voice stream</b>Audio travels over a WebSocket to the Spring Boot backend.</li><li><b>Understanding</b>Gemini interprets the speech and chooses a tool.</li><li><b>Agent</b>The matching Java agent does the job.</li><li><b>Answer</b>Orion replies out loud while the dashboard shows live captions.</li></ol>
+        <div class="facts"><div><h3>Nothing sends by itself</h3><p>Email replies and calendar events are only prepared. They wait for a click, and the AI model has no action that can approve them.</p></div><div><h3>Local by design</h3><p>The backend accepts connections only from the same Mac, and the Google sign-in lives in the macOS Keychain.</p></div><div><h3>Tested without the cloud</h3><p>More than 70 automated tests cover the agents, pairing and voice tools. They need neither a database nor an API key.</p></div></div>
+    </div>
+</section>
 
-    <section class="container">
-
-        <!-- ================= SPICE JAR ================= -->
-        <article class="project">
-            <div class="project-header">
+<section class="band paprika" id="spice-jar">
+    <div class="wrap case">
+        <div class="split">
+            <div class="copy">
                 <h2>The Spice Jar</h2>
-                <span class="tag">E-Commerce</span>
+                <p>Small food businesses need a simple, reliable way to sell online. The Spice Jar gives customers a full store and gives owners one place to manage products, inventory and orders.</p>
+                <p class="tech">Java 17, Spring Boot, Spring Security, Thymeleaf, MySQL, Docker, AWS EC2</p>
+                <a class="btn solid" href="https://github.com/althafshaik0992/Spice-jar" target="_blank" rel="noopener">View the code</a>
             </div>
+            <div class="photo rise"><img src="assets/spice-jar.jpg" width="1200" height="800" alt="The Spice Jar storefront banner: jars of ground spices, peppercorns and cumin under the words Shop Fresh Spices Now"><canvas class="dust" aria-hidden="true"></canvas></div>
+        </div>
+        <ol class="flow"><li><b>Browse</b>Search and filter the catalog, with reviews and recipes.</li><li><b>Cart</b>Apply coupons, gift cards and loyalty points.</li><li><b>Pay</b>Check out with Stripe or PayPal.</li><li><b>Ship</b>FedEx integration handles shipping and tracking.</li><li><b>Receipt</b>The order ends with an email and a PDF invoice.</li></ol>
+        <div class="facts"><div><h3>Clear layers</h3><p>Controllers, services and repositories stay separate, so payment and shipping providers sit behind their own services.</p></div><div><h3>Two kinds of user</h3><p>Role-based access keeps the admin dashboard, refunds and order management away from customer accounts.</p></div><div><h3>Help while shopping</h3><p>A chat assistant answers product questions and works with the cart.</p></div></div>
+    </div>
+</section>
 
-            <p class="project-desc">
-                A full-stack food ordering and e-commerce platform enabling customers to browse products,
-                manage carts, place orders, and allowing admins to manage inventory and orders.
-            </p>
-
-            <div class="chips">
-                <span>Java</span><span>Spring Boot</span><span>MySQL</span>
-                <span>Thymeleaf</span><span>AWS</span>
-            </div>
-
-            <details>
-                <summary>View Case Study</summary>
-
-                <div class="case-grid">
-                    <div class="case-box">
-                        <h4>Problem</h4>
-                        <p>
-                            Small food businesses need a simple, reliable ordering platform with
-                            admin control and secure backend services.
-                        </p>
-                    </div>
-
-                    <div class="case-box">
-                        <h4>Solution</h4>
-                        <p>
-                            Designed REST APIs with Spring Boot and a clean layered architecture,
-                            supporting cart, checkout, and order lifecycle management.
-                        </p>
-                    </div>
-
-                    <div class="case-box">
-                        <h4>Architecture</h4>
-                        <ul>
-                            <li>Thymeleaf UI → REST APIs</li>
-                            <li>Service & Repository layers</li>
-                            <li>MySQL persistence</li>
-                            <li>AWS deployment</li>
-                        </ul>
-                    </div>
-
-                    <div class="case-box">
-                        <h4>Impact</h4>
-                        <ul>
-                            <li>Clear separation of concerns</li>
-                            <li>Easy admin product & order management</li>
-                            <li>Scalable foundation for payments & analytics</li>
-                        </ul>
-                    </div>
-                </div>
-            </details>
-        </article>
-
-        <!-- ================= HEALTH APP ================= -->
-        <article class="project">
-            <div class="project-header">
-                <h2>Healthy Life Tracker</h2>
-                <span class="tag">Health Tech</span>
-            </div>
-
-            <p class="project-desc">
-                A wellness tracking application that helps users record habits, daily health metrics,
-                and track long-term lifestyle progress through secure backend APIs.
-            </p>
-
-            <div class="chips">
-                <span>Java</span><span>Spring Boot</span><span>REST APIs</span>
-                <span>MySQL</span><span>AWS</span>
-            </div>
-
-            <details>
-                <summary>View Case Study</summary>
-
-                <div class="case-grid">
-                    <div class="case-box">
-                        <h4>Problem</h4>
-                        <p>
-                            Users need a structured way to track daily health data and analyze progress
-                            over time with reliable data storage.
-                        </p>
-                    </div>
-
-                    <div class="case-box">
-                        <h4>Solution</h4>
-                        <p>
-                            Built RESTful backend services with Spring Boot to store, validate,
-                            and retrieve health metrics securely.
-                        </p>
-                    </div>
-
-                    <div class="case-box">
-                        <h4>Architecture</h4>
-                        <ul>
-                            <li>Client → REST API</li>
-                            <li>Validation & Service layer</li>
-                            <li>MySQL history-based data model</li>
-                            <li>AWS-ready deployment</li>
-                        </ul>
-                    </div>
-
-                    <div class="case-box">
-                        <h4>Impact</h4>
-                        <ul>
-                            <li>Clean API design for future mobile apps</li>
-                            <li>Scalable for analytics & reporting</li>
-                            <li>Maintainable backend codebase</li>
-                        </ul>
-                    </div>
-                </div>
-            </details>
-        </article>
-
-    </section>
+<section class="closing section">
+    <div class="wrap"><h2>Want to know more about one of these?</h2><div class="actions"><a class="btn solid" href="contact.html">Send a message</a><a class="btn" href="https://github.com/althafshaik0992" target="_blank" rel="noopener">GitHub profile</a></div></div>
+</section>
 </main>
-
-<footer>
-    <div class="container">
-        © 2025 Althaf Hussain. All rights reserved.
+<footer class="foot">
+    <div class="wrap">
+        <p>© 2026 Althaf Hussain Shaik</p>
+        <nav aria-label="Elsewhere"><a href="https://github.com/althafshaik0992" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/althaf-hussain-shaik" target="_blank" rel="noopener">LinkedIn</a><a href="resume/Althaf_Hussain_Shaik_Modern_Format.pdf">Resume</a></nav>
     </div>
 </footer>
-
+<script src="assets/site.js"></script>
 </body>
 </html>
